@@ -187,7 +187,7 @@ const _DOWNLOAD_CONCURRENCY = Ref(_DEFAULT_DOWNLOAD_CONCURRENCY)
 A density interpolator that uses **only** NRLMSISE-00, bypassing WAM-IPE and GEOS-FP.
 Designed for historical dates before the WAM-IPE archive began (2023-03).
 The supplied solar flux is used for both daily and mean F10.7. Queries below
-`min_alt_km` return zero; other altitudes are clamped to `min_alt_km`-1000 km. Model
+`min_alt_km` return zero; other altitudes are clamped to 0-1000 km. Model
 errors propagate instead of silently returning zero density.
 
 # Use cases
