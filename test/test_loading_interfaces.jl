@@ -13,7 +13,7 @@ using Test, Dates
         @test get_density(model, 400000, lat, lon, dt) ≈ expected rtol=1e-12
         @test get_density(model, -6000, lat, lon, dt) == 0.0
         @test get_density(model, 1100000, lat, lon, dt) ≈ nrlmsise00(1000, lat, lon, dt, 150, 4) rtol=1e-12
-        @test get_density(model, -1000, lat, lon, dt) ≈ nrlmsise00(-1, lat, lon, dt, 150, 4) rtol=1e-12
+        @test get_density(model, -1000, lat, lon, dt) ≈ nrlmsise00(0, lat, lon, dt, 150, 4) rtol=1e-12
         @test_throws ArgumentError get_density(model, NaN, lat, lon, dt)
         @test_throws ArgumentError nrlmsise00(400, 91, lon, dt, 150, 4)
     end

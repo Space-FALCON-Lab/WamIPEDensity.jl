@@ -132,7 +132,8 @@ function get_density(interp::NRLMSISEOnlyInterpolator, altitude_m::Real,
     alt_km = Float64(altitude_m) / 1000
     isfinite(alt_km) || throw(ArgumentError("altitude must be finite"))
     alt_km < interp.min_alt_km && return 0.0
-    # Preserve the existing configured floor and 1000 km ceiling.
-    alt_km = clamp(alt_km, interp.min_alt_km, 1000.0)
+    # Clamp to 0-1000 km: SatelliteToolboxAtmosphericModels 2 rejects negative
+    # altitudes, so heights between `min_alt_km` and 0 evaluate at 0 km.
+    alt_km = clamp(alt_km, max(interp.min_alt_km, 0.0), 1000.0)
     return nrlmsise00(alt_km, lat, lon, time, interp.solar_flux, interp.geomag_index)
 end
